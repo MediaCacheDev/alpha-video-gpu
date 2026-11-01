@@ -21,12 +21,12 @@ See it next to the other formats in the [web demo](https://www.alpha-video.dev),
 
 ## alpha-video-gpu or alpha-video?
 
-alpha-video-gpu doesn't depend on a video codec. The GPU samples the frames as they are stored, so playback takes little CPU, needs no hardware video decoder, and runs wherever the GPU supports ASTC textures, which covers more devices than VP9 or AV1 hardware decoding. [alpha-video](https://github.com/MediaCacheDev/alpha-video) plays WebM VP9 and AV1 instead, for when file size matters more.
+alpha-video-gpu doesn't depend on a video codec. The GPU samples the frames as they are stored, so playback takes little CPU, needs no hardware video decoder, and runs wherever the GPU supports ASTC textures, which covers more devices than VP9 or AV1 hardware decoding. [alpha-video](https://www.npmjs.com/package/react-native-alpha-video) ([GitHub](https://github.com/MediaCacheDev/alpha-video)) plays WebM VP9 and AV1 instead, for when file size matters more.
 
-| | [alpha-video](https://github.com/MediaCacheDev/alpha-video) | alpha-video-gpu (this package) |
+| | [alpha-video](https://www.npmjs.com/package/react-native-alpha-video) ([GitHub](https://github.com/MediaCacheDev/alpha-video)) | alpha-video-gpu (this package) |
 |---|---|---|
 | **Format** | WebM: VP9 with alpha, or dual-stream VP9/AV1 | KTX2: an ASTC texture array, one layer per frame |
-| **Made with** | ffmpeg, or any tool that exports alpha WebM | [alpha-video-gpu-encoder](https://github.com/MediaCacheDev/alpha-video-gpu-encoder) (`texenc`) |
+| **Made with** | ffmpeg, or any tool that exports alpha WebM | [alpha-video-gpu-encoder](https://www.npmjs.com/package/alpha-video-gpu-encoder) ([GitHub](https://github.com/MediaCacheDev/alpha-video-gpu-encoder)) (`texenc`) |
 | **Decoding** | Every frame: libvpx or dav1d on the CPU, or MediaCodec on Android | None |
 | **CPU and battery** | A decode per frame, or one pass up front with `mode="preload"` | Low: zstd at most, and the GPU does the rest |
 | **What the device needs** | Nothing for software decoding. Hardware decoding needs a VP9 or AV1 decoder (Android only), and each player takes 2 of its few instances | ASTC texture support: every iPhone and iPad since the A8 (2014), nearly every Android GPU, Apple silicon Macs and mobile browsers |
@@ -109,7 +109,7 @@ One small clip costs about the same in any format: most of that is Android redra
 
 ### When to use each
 
-**Use video codecs ([alpha-video](https://github.com/MediaCacheDev/alpha-video)) when:**
+**Use video codecs, [alpha-video](https://www.npmjs.com/package/react-native-alpha-video) ([GitHub](https://github.com/MediaCacheDev/alpha-video)), when:**
 - Download or app size comes first
 - The content is long or high-resolution footage, especially opaque
 - Only one or two videos play at a time
@@ -134,7 +134,7 @@ Both approaches support streaming for long content:
 
 ## Encoding
 
-Files are made with the separate [`alpha-video-gpu-encoder`](https://github.com/MediaCacheDev/alpha-video-gpu-encoder) package (CLI `texenc`), which compresses frames to ASTC with `toktx` from KTX-Software (or `astcenc` for the stream encoder).
+Files are made with the separate [`alpha-video-gpu-encoder`](https://www.npmjs.com/package/alpha-video-gpu-encoder) ([GitHub](https://github.com/MediaCacheDev/alpha-video-gpu-encoder)) package (CLI `texenc`), which compresses frames to ASTC with `toktx` from KTX-Software (or `astcenc` for the stream encoder).
 
 ```bash
 npm install -g alpha-video-gpu-encoder
@@ -430,7 +430,7 @@ An app that fetches, caches or decrypts the bytes itself registers a data source
 
 A data source's bytes aren't stored by default, since it usually caches them itself; `storage="disk"` or `"memory"` stores them too. On the native views, call `setDataSource("name")` (Android) or set `dataSource = "name"` (iOS) before the source, with `setHeaders` or `headers`.
 
-Data sources are range-source's, so they need it ([Without range-source](#without-range-source)), and one registered once serves this player and the WebM player ([alpha-video](https://github.com/MediaCacheDev/alpha-video)):
+Data sources are range-source's, so they need it ([Without range-source](#without-range-source)), and one registered once serves this player and the WebM player, [alpha-video](https://www.npmjs.com/package/react-native-alpha-video) ([GitHub](https://github.com/MediaCacheDev/alpha-video)):
 
 **Android:** implement `dev.mediacache.rangesource.RangeDataSource`. `open(uri, position, headers)` starts a read at `position` and returns the file's size and version (`new Info(size, etag, lastModified)`). `read` and `close` follow, and `cancel` (optional) stops a read blocked on the network from another thread. Register a factory, which makes one per player:
 
@@ -943,10 +943,10 @@ xcodebuild test -scheme AlphaVideoGPU-Package -destination 'platform=iOS Simulat
 
 [alpha-video-test](https://github.com/MediaCacheDev/alpha-video-test) is a React Native app (Android, iOS and web) that plays the same video in each of these formats side by side, with FPS, CPU and memory readouts, so you can compare them on your own device. Its web build runs at [www.alpha-video.dev](https://www.alpha-video.dev).
 
-- [alpha-video-gpu-encoder](https://github.com/MediaCacheDev/alpha-video-gpu-encoder): makes the KTX2 files for this player (`texenc`).
-- [alpha-video](https://github.com/MediaCacheDev/alpha-video): WebM VP9 and AV1 with alpha, decoded in software by a shared C++ core or in hardware by MediaCodec on Android. The smallest files.
+- [alpha-video-gpu-encoder](https://www.npmjs.com/package/alpha-video-gpu-encoder) ([GitHub](https://github.com/MediaCacheDev/alpha-video-gpu-encoder)): makes the KTX2 files for this player (`texenc`).
+- [alpha-video](https://www.npmjs.com/package/react-native-alpha-video) ([GitHub](https://github.com/MediaCacheDev/alpha-video)): WebM VP9 and AV1 with alpha, decoded in software by a shared C++ core or in hardware by MediaCodec on Android. The smallest files.
 - [alpha-video-ffmpegkit](https://github.com/MediaCacheDev/alpha-video-ffmpegkit): the first attempt at WebM alpha, on FFmpegKit, kept as a reference.
-- [react-native-apng-avif](https://github.com/MediaCacheDev/react-native-apng-avif): animated APNG and AVIF with alpha.
+- [react-native-apng-avif](https://www.npmjs.com/package/react-native-apng-avif) ([GitHub](https://github.com/MediaCacheDev/react-native-apng-avif)): animated APNG and AVIF with alpha.
 - [alpha-glow-button](https://github.com/MediaCacheDev/alpha-glow-button): buttons whose glow is a transparent video.
 
 ---

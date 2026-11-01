@@ -10,7 +10,7 @@
 
 Plays transparent (alpha) animations stored as ASTC texture arrays in KTX2 files, in a `<canvas>` with WebGL 2. Where the browser has `WEBGL_compressed_texture_astc` the GPU samples the ASTC directly; elsewhere the frames are decoded to RGBA in WebAssembly, as the Android and iOS players do without ASTC. The zstd decoder (JS and WebAssembly) is bundled inline: there are no files to host and no `<script>` tags.
 
-It is the web half of [alpha-video-gpu](https://github.com/MediaCacheDev/alpha-video-gpu), whose React Native component uses it on React Native Web. Encoding, streaming and the file format are described there.
+It is the web half of [react-native-alpha-video-gpu](https://www.npmjs.com/package/react-native-alpha-video-gpu) ([GitHub](https://github.com/MediaCacheDev/alpha-video-gpu)), whose React Native component uses it on React Native Web. Encoding, streaming and the file format are described there.
 
 ```bash
 npm install alpha-video-gpu-web
@@ -49,7 +49,7 @@ A seek shows the frame, clamped to the clip, and playback carries on from it or 
 - **A URL:** `https://`, relative, or `asset://path` (served from the site root). It is read with HTTP range requests, so streaming starts after the first few hundred kilobytes, and a seek fetches only from its seek point on. `headers` (for example `Authorization`) go with every request. A server without range support works too, read progressively from the start.
 - **A `Blob` or `File`,** read with `slice`.
 - **An `ArrayBuffer` or `Uint8Array`.**
-- **A byte source** of your own: `{ size, read(offset, length, signal) }`, returning a `Promise<Uint8Array>`. It's for apps that fetch, decrypt or cache in their own code. See [range-source-web](https://github.com/MediaCacheDev/range-source/tree/main/web#sources), which the player depends on, for the full interface; `httpSource`, `blobSource` and `memorySource` are re-exported here.
+- **A byte source** of your own: `{ size, read(offset, length, signal) }`, returning a `Promise<Uint8Array>`. It's for apps that fetch, decrypt or cache in their own code. See [range-source-web](https://www.npmjs.com/package/range-source-web) ([GitHub](https://github.com/MediaCacheDev/range-source/tree/main/web#sources)), which the player depends on, for the full interface; `httpSource`, `blobSource` and `memorySource` are re-exported here.
 
 What a URL's bytes are kept in between plays is the `storage` option, read when the player is created:
 
