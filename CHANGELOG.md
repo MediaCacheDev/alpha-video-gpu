@@ -2,6 +2,12 @@
 
 The packages built from this repository share one version: `react-native-alpha-video-gpu` and `alpha-video-gpu-web` on npm, `dev.mediacache:alpha-video-gpu` on Maven Central, and the `AlphaVideoGPU` Swift package and `alpha-video-gpu` pod.
 
+## 1.0.2 - 2026-12-02
+
+For `react-native-alpha-video-gpu` only; the other packages stay at their versions.
+
+- React Native, Android, old architecture: the view manager didn't compile, because the old architecture's spec class lacked the `storage` and `maxStorageBytes` setters added with range reads. The new architecture and iOS were unaffected. `npm run check:oldarch-spec` now compares the class with the codegen spec, and runs before every publish.
+
 ## 1.0.1 - 2026-10-26
 
 For `react-native-alpha-video-gpu` and the `AlphaVideoGPU` Swift package. `dev.mediacache:alpha-video-gpu` and the `alpha-video-gpu` pod stay at 1.0.0 (the pod's subspecs already included range-source), and `alpha-video-gpu-web` at 1.0.1.
